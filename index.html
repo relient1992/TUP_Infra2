@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>An Infographic Guide to Linux</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1><span>LINUX</span></h1>
+            <!-- <p>An infographic manual for Linux</p> -->
+        </header>
+
+        <section class="infographic-section">
+            <h2>What is Linux? 🐧</h2>
+            <p>
+                Linux is not an operating system, but rather the <strong>kernel</strong>—the core component that manages the computer's hardware and resources. Operating systems like Ubuntu, Fedora, and Android are built <em>using</em> the Linux kernel. It was created by <strong>Linus Torvalds</strong> in 1991 and is the most prominent example of free and open-source software.
+            </p>
+
+
+        </section>
+
+        <section class="infographic-section">
+            <h2>The Philosophy of Linux</h2>
+            <p>The design of Linux and its related software is guided by a few core principles that make it powerful and flexible.</p>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="icon"></div>
+                    <h3>Do One Thing Well</h3>
+                    <p>Programs are designed to be small and specialized. Complex tasks are achieved by connecting these simple tools together.</p>
+                </div>
+                <div class="card">
+                    <div class="icon"></div>
+                    <h3>Everything is a File</h3>
+                    <p>Devices, services, and system information are all represented as files in the filesystem, which simplifies interactions.</p>
+                </div>
+                <div class="card">
+                    <div class="icon">⛓️</div>
+                    <h3>Piping and Redirection</h3>
+                    <p>The output of one program can be used as the input for another. This "chaining" of commands is incredibly powerful.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="infographic-section">
+            <h2>Why Use Linux? </h2>
+            <p>Linux is loved by developers, scientists, and system administrators for many reasons.</p>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="icon"></div>
+                    <h3>Open Source</h3>
+                    <p>Its source code is free for anyone to view, modify, and distribute. This fosters collaboration and innovation.</p>
+                </div>
+                <div class="card">
+                    <div class="icon"></div>
+                    <h3>Secure & Stable</h3>
+                    <p>The architecture of Linux makes it less vulnerable to malware. It's renowned for its stability and reliability.</p>
+                </div>
+                <div class="card">
+                    <div class="icon"></div>
+                    <h3>Customizable</h3>
+                    <p>From the visual desktop environment to the core system services, nearly everything can be customized.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="infographic-section">
+            <h2>Choosing Your Distribution ("Distro") </h2>
+            <p>A Linux distribution is a complete operating system built around the Linux kernel. Each distro offers a different experience, software selection, and update cycle.</p>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Ubuntu</h3>
+                    <p>Excellent for beginners. It's user-friendly, has a massive community, and a huge selection of software.</p>
+                
+                    <a href="ubuntu_guide.html" class="cta-button">
+                    Learn More About Ubuntu <span class="arrow-indicator">→</span>
+                    </a>   
+                </div>
+                <div class="card">
+                    <h3>Fedora</h3>
+                    <p>A cutting-edge distro that offers the latest software. Great for developers who want the newest features.</p>
+                </div>
+                <div class="card">
+                    <h3>Arch Linux</h3>
+                    <p>For advanced users. It's a lightweight, "do-it-yourself" distro that gives you complete control over your system.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="infographic-section">
+            <h2>The Command Line: Basic Commands Terminal</h2>
+            <p>The terminal is a powerful tool. Here are a few essential commands to get you started:</p>
+            <pre><code><span class="comment"># List files and directories</span>
+<span class="command">$ ls</span>
+
+<span class="comment"># Change directory (move into 'Documents')</span>
+<span class="command">$ cd Documents</span>
+
+<span class="comment"># Print working directory (show where you are)</span>
+<span class="command">$ pwd</span>
+
+<span class="comment"># Create a new directory</span>
+<span class="command">$ mkdir my_new_folder</span>
+
+<span class="comment"># Display the content of a file</span>
+<span class="command">$ cat my_file.txt</span></code></pre>
+        </section>
+        
+        <section class="infographic-section">
+            <h2>The Filesystem Structure</h2>
+            <p>Unlike Windows with its C: drive, Linux organizes everything under a single root directory, represented by a forward slash `/`.</p>
+            <div class="filesystem-diagram">
+                <div><span class="dir">/</span> <span class="desc">-- The root directory</span></div>
+                <div>  ├── <span class="dir">bin/</span> <span class="desc">-- Essential user binaries</span></div>
+                <div>  ├── <span class="dir">etc/</span> <span class="desc">-- System configuration files</span></div>
+                <div>  ├── <span class="dir">home/</span> <span class="desc">-- User's personal directories</span></div>
+                <div>  │   └── <span class="dir">username/</span></div>
+                <div>  ├── <span class="dir">tmp/</span> <span class="desc">-- Temporary files</span></div>
+                <div>  └── <span class="dir">var/</span> <span class="desc">-- Variable files (logs, etc.)</span></div>
+            </div>
+        </section>
+
+        <section class="infographic-section">
+            <h2>Pick Your Flavor: Desktop Environments</h2>
+            <p>A Desktop Environment (DE) provides the graphical user interface (GUI), including the look and feel, windows, and icons. You can choose one that suits your style!</p>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>GNOME</h3>
+                    <p>A modern, streamlined, and user-friendly experience. Default in Ubuntu & Fedora.</p>
+                </div>
+                <div class="card">
+                    <h3>KDE Plasma</h3>
+                    <p>Highly customizable and visually rich, with a more traditional desktop layout.</p>
+                </div>
+                <div class="card">
+                    <h3>XFCE</h3>
+                    <p>Lightweight and fast, perfect for older hardware or users who prefer simplicity.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Linux simple guide created by Daryl T. Roallos</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

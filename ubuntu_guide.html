@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide: Installing Ubuntu on VirtualBox</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Roboto+Mono&display=swap" rel="stylesheet">
+    <style>
+        /* General Styling */
+        :root {
+            --bg-color: #1e1e2e;
+            --card-color: #282a36;
+            --text-color: #f8f8f2;
+            --primary-color: #8be9fd;
+            --secondary-color: #50fa7b;
+            --accent-color: #ff79c6;
+            --comment-color: #6272a4;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 2rem 1rem;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            border-bottom: 4px solid var(--primary-color);
+            padding-bottom: 1.5rem;
+        }
+
+        header h1 {
+            font-family: 'Lato', sans-serif;
+            font-weight: 900;
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        header h1 span {
+            color: var(--secondary-color);
+        }
+
+        header p {
+            font-family: 'Roboto Mono', monospace;
+            color: var(--comment-color);
+            font-size: 1.1rem;
+        }
+
+        /* Section Styling */
+        .infographic-section {
+            background-color: var(--card-color);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            border-left: 5px solid var(--secondary-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .infographic-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+        }
+
+        .infographic-section h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-top: 0;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+        
+        .infographic-section p, .infographic-section li {
+            font-size: 1.1rem;
+        }
+
+        /* Grid for Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .card {
+            background-color: #343746;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: var(--secondary-color);
+        }
+        
+        .card .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Command Line Section Styling */
+        .command-section pre {
+            background-color: #1e1e2e;
+            padding: 1rem;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'Roboto Mono', monospace;
+            color: var(--text-color);
+            border: 1px solid var(--comment-color);
+        }
+        
+        .command {
+            color: var(--secondary-color);
+        }
+
+        .comment {
+            color: var(--comment-color);
+        }
+        
+        /* Step-by-Step Instructions */
+        .instruction-list {
+            list-style: none;
+            counter-reset: my-awesome-counter;
+            padding: 0;
+        }
+
+        .instruction-list li {
+            background-color: #343746;
+            margin-bottom: 1rem;
+            padding: 1.5rem;
+            border-radius: 8px;
+            position: relative;
+            padding-left: 4rem;
+        }
+
+        .instruction-list li::before {
+            content: counter(my-awesome-counter);
+            counter-increment: my-awesome-counter;
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 2.5rem;
+            height: 2.5rem;
+            background-color: var(--primary-color);
+            color: var(--bg-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+
+        .instruction-list li h3 {
+            color: var(--secondary-color);
+            margin-top: 0;
+        }
+
+        .instruction-list li ul {
+            list-style-type: circle;
+            padding-left: 1.5rem;
+        }
+
+        .important-note {
+            background: #44475a;
+            border-left: 5px solid var(--accent-color);
+            padding: 1rem;
+            margin-top: 1.5rem;
+            border-radius: 5px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem 0.5rem;
+            }
+            header h1 {
+                font-size: 2.2rem;
+            }
+            .infographic-section {
+                padding: 1.5rem;
+            }
+            .infographic-section h2 {
+                font-size: 1.6rem;
+            }
+            .instruction-list li {
+                padding: 1rem 1rem 1rem 3.5rem;
+            }
+            .instruction-list li::before {
+                width: 2rem;
+                height: 2rem;
+                font-size: 1rem;
+            }
+
+        }
+
+        .cta-button {
+            display: inline-block;
+            color: #fff;
+            background: #007bff;   
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button .arrow-indicator {
+            color: #fff;
+            margin-left: 6px;
+            transition: transform 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover .arrow-indicator {
+            transform: translateX(4px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Ubuntu on <span>VirtualBox</span></h1>
+            <p>A Step-by-Step Installation Guide</p>
+        </header>
+
+        <section class="infographic-section">
+            <h2>Prerequisites</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="icon" style="color: var(--primary-color);">📦</div>
+                    <h3>VirtualBox</h3>
+                    <p>Download and install the latest version for your host OS.</p>
+                </div>
+                <div class="card">
+                    <div class="icon" style="color: var(--secondary-color);">💿</div>
+                    <h3>Ubuntu ISO</h3>
+                    <p>Get the official ISO file for the version you want.</p>
+                </div>
+            </div>
+            <p>Make sure you have both of these files downloaded and ready before you begin the installation process.</p>
+            
+            <a href="video.html" class="cta-button">
+                Proceed to Video Guide <span class="arrow-indicator">→</span>
+            </a>
+        </section>
+
+        <section class="infographic-section">
+            <h2>Phase 1: Setting Up the Virtual Machine</h2>
+            <p>This phase is about creating the environment for Ubuntu to live in. Follow these steps within the VirtualBox application.</p>
+            <ul class="instruction-list">
+                <li>
+                    <h3>Create a New VM</h3>
+                    <p>Launch VirtualBox and click the **"New"** button to start the creation wizard.</p>
+                </li>
+                <li>
+                    <h3>Name and OS Selection</h3>
+                    <ul>
+                        <li>For **Name**, type something descriptive like `Ubuntu 24.04`.</li>
+                        <li>For **ISO Image**, click the dropdown and navigate to the Ubuntu ISO file you downloaded.</li>
+                        <li>**Important:** Check the box for **"Skip Unattended Installation"** to gain full control over the process.</li>
+                    </ul>
+                </li>
+                <li>
+                    <h3>Hardware Configuration</h3>
+                    <ul>
+                        <li>**Base Memory:** Allocate at least **(2 GB)** of RAM. For better performance, **(5-9 GB)** or more is highly recommended if your host computer has enough memory.</li>
+                        <li>**Processors:** Assign at least **2-4 CPU cores**. This helps the OS run smoothly and prevents it from feeling sluggish.</li>
+                    </ul>
+                </li>
+                <li>
+                    <h3>Hard Disk Setup</h3>
+                    <ul>
+                        <li>Set the virtual disk size to a minimum of **25 GB**. You'll need more if you plan to install many applications.</li>
+                        <li>Ensure the option is set to **"Dynamically allocated"** (the default). This means the virtual disk file on your computer will only grow as you fill it, saving space.</li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+
+        <section class="infographic-section">
+            <h2>Phase 2: Installing Ubuntu</h2>
+            <p>This is the core installation process that takes place inside the virtual machine's window.</p>
+            <ul class="instruction-list">
+                <li>
+                    <h3>Start the Installation</h3>
+                    <p>Select your new VM from the list and click **"Start"**. The VM will boot from the ISO and present the Ubuntu welcome screen.</p>
+                </li>
+                <li>
+                    <h3>Language and Keyboard</h3>
+                    <p>Choose your preferred language from the list and click **"Install Ubuntu"**. On the next screen, select your keyboard layout.</p>
+                </li>
+                <li>
+                    <h3>Updates and Other Software</h3>
+                    <ul>
+                        <li>Select **"Normal installation"** for a full desktop experience.</li>
+                        <li>Check the box for **"Install third-party software for graphics and Wi-Fi hardware and additional media formats."** This is critical for compatibility and a better user experience.</li>
+                    </ul>
+                </li>
+                <li>
+                    <h3>Installation Type</h3>
+                    <p>Choose **"Erase disk and install Ubuntu"**. Don't worry, this only affects the virtual disk you created—your main computer's hard drive is safe.</p>
+                </li>
+                <li>
+                    <h3>User Creation and Location</h3>
+                    <p>You'll be prompted to select your location, which sets the timezone. Next, create your user account by entering your name, a computer name, a username, and a strong password.</p>
+                </li>
+                <li>
+                    <h3>Completion and Restart</h3>
+                    <p>The installer will copy files and configure the system. Once finished, click **"Restart Now"**. The VM will automatically eject the virtual ISO and boot into your new Ubuntu desktop.</p>
+                </li>
+            </ul>
+        </section>
+
+        <!-- <section class="infographic-section">
+            <h2>Phase 3: Post-Installation Essentials</h2>
+            <p>These are the most important steps to take immediately after installation for optimal performance and usability.</p>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="icon" style="color: var(--primary-color);">⚙️</div>
+                    <h3>Guest Additions</h3>
+                    <p>From the VM menu bar, go to **Devices > Insert Guest Additions CD Image...** Run the installer that appears inside Ubuntu to get crucial drivers and features.</p>
+                </div>
+                <div class="card">
+                    <div class="icon" style="color: var(--secondary-color);">⬆️</div>
+                    <h3>System Update</h3>
+                    <p>Open a terminal (`Ctrl` + `Alt` + `T`) and run the following commands to ensure your system is fully up-to-date:</p>
+                    <pre><code class="command">sudo apt update
+sudo apt upgrade</code></pre>
+                </div>
+            </div>
+            <div class="important-note">
+                <p>The **Guest Additions** are a game-changer. Without them, you won't have a shared clipboard, smooth mouse movement, or the ability to run the VM in full-screen mode with proper resolution scaling. **Don't skip this step!**</p>
+            </div>
+        </section> -->
+        
+        <footer>
+           
+        </footer>
+    </div>
+</body>
+</html>

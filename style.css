@@ -1,0 +1,201 @@
+
+/* General Styling */
+:root {
+    --bg-color: #1e1e2e;
+    --card-color: #282a36;
+    --text-color: #f8f8f2;
+    --primary-color: #8be9fd;
+    --secondary-color: #50fa7b;
+    --accent-color: #ff79c6;
+    --comment-color: #6272a4;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 2rem 1rem;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 3rem;
+    border-bottom: 4px solid var(--primary-color);
+    padding-bottom: 1.5rem;
+}
+
+header h1 {
+    font-family: 'Lato', sans-serif;
+    font-weight: 900;
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+header h1 span {
+    color: var(--secondary-color);
+}
+
+header p {
+    font-family: 'Roboto Mono', monospace;
+    color: var(--comment-color);
+    font-size: 1.1rem;
+}
+
+/* Section Styling */
+.infographic-section {
+    background-color: var(--card-color);
+    border-radius: 10px;
+    padding: 2rem;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    border-left: 5px solid var(--secondary-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.infographic-section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+}
+
+.infographic-section h2 {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-top: 0;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 0.5rem;
+    display: inline-block;
+}
+
+.infographic-section p, .infographic-section li {
+    font-size: 1.1rem;
+}
+
+/* Grid for Cards */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.card {
+    background-color: #343746;
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.card h3 {
+    margin-top: 0;
+    color: var(--secondary-color);
+}
+
+.card .icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+/* Command Line Section Styling */
+.command-section pre {
+    background-color: #1e1e2e;
+    padding: 1rem;
+    border-radius: 5px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-family: 'Roboto Mono', monospace;
+    color: var(--text-color);
+    border: 1px solid var(--comment-color);
+}
+
+.command {
+    color: var(--secondary-color);
+}
+
+.comment {
+    color: var(--comment-color);
+}
+
+/* Filesystem Diagram */
+.filesystem-diagram {
+    font-family: 'Roboto Mono', monospace;
+    background-color: #191a21;
+    padding: 1.5rem;
+    border-radius: 5px;
+    line-height: 1.8;
+    color: #b3b3b3;
+    border-left: 3px solid var(--primary-color);
+}
+
+.dir {
+    color: var(--primary-color);
+}
+.desc {
+    color: var(--comment-color);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--comment-color);
+    color: var(--comment-color);
+    font-family: 'Roboto Mono', monospace;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        padding: 1rem 0.5rem;
+    }
+    header h1 {
+        font-size: 2.2rem;
+    }
+    .infographic-section {
+        padding: 1.5rem;
+    }
+    .infographic-section h2 {
+        font-size: 1.6rem;
+    }
+}
+
+.cta-button {
+    display: inline-block;
+    color: #fff;                  /* white text */
+    background: #007bff;          /* button color (blue by default) */
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    margin-top: 12px;             /* spacing from paragraph */
+    transition: all 0.3s ease;
+}
+
+.cta-button .arrow-indicator {
+    color: #fff;
+    margin-left: 6px;
+    transition: transform 0.3s ease;
+}
+
+.cta-button:hover {
+    background: #0056b3;          /* darker blue on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+
+.cta-button:hover .arrow-indicator {
+    transform: translateX(4px);
+}
